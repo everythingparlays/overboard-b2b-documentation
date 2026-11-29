@@ -18,6 +18,8 @@ Second-order value: every recorded spec gap that confuses a paying customer beco
 
 **Fans' reports are not Tell Overboard reports.** A fan's own report to their team is a separate collection and conversation ([`fan-support.spec.md`](fan-support.spec.md)). The two meet only by id: "Ask Overboard about this" files an ordinary report here that names the fan report (see "Revision 2026-10-03 — fans' reports").
 
+**Demo requests are not Tell Overboard reports either.** A fan's "Request a demo" goes to Overboard from the fan app and is read on the Support inbox's third tab, **Demo requests** (`/inbox/demo-requests`), beside From workspaces and From fans ([`demo-requests.spec.md`](demo-requests.spec.md)). It is a separate list with its own endpoints: a demo request is never a report, has no triage (no acknowledge, assign, reply or resolve; staff can only mark a demo as booked or not booked), and never counts in the Support inbox badge.
+
 **Not in scope:**
 
 - **Email or chat notification to Overboard per report.** Deliberately never: a per-report email is how inboxes die. The badge counts unresolved reports, and the OBS overview's attention queue carries them — the places staff already look.

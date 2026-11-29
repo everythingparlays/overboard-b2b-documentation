@@ -142,6 +142,8 @@ The celebration (confetti, and the team-colour veil when the theme's celebration
 
 **Revised 2026-10-03 (fan support):** the report screens are not offered either — Report a problem (`/report`), Your reports (`/reports`) and a report's page (`/reports/:reportId`) ([`../core-modules/1-draft/fan-support.spec.md`](../core-modules/1-draft/fan-support.spec.md)). The side menu's Help rows render as in the app and are inert: `ROUTES_NOT_OFFERED` (`src/preview/links.ts`) takes `/report` and `/reports`, and the new `ROUTE_PREFIXES_NOT_OFFERED` takes `/reports/`. The menu's summary call, `GET /b2b/reports/summary`, is answered empty (`unread: 0`, `unresolved: 0`, `total: 0`, `blockedCode: null`): the preview fan has sent nothing, so there is no unread dot. No screen id is added.
 
+**Revised 2026-11-28 (demo requests):** Request a demo (`/for-teams`) is not offered either ([`../core-modules/1-draft/demo-requests.spec.md`](../core-modules/1-draft/demo-requests.spec.md)). The side menu's For teams row and the link under Report a problem render as in the app and are inert: `/for-teams` is in `ROUTES_NOT_OFFERED` (`src/preview/links.ts`). The preview can send no demo request. The "Powered by Overboard" credit on the board renders as in the app and is not a link.
+
 ---
 
 ## Navigation and tab sync

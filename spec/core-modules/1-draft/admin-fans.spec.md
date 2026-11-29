@@ -170,7 +170,7 @@ The Exports module's "Recent exports" table reads this collection — the export
 
 `DELETE /admin/fans/:membershipId` erases what the platform holds about this fan **within the target tenant**:
 
-1. **Audit first** — `fan_delete` entry with the membership id and the counts about to be removed; refusal to write is refusal to delete.
+1. **Audit first** — `fan_delete` entry with the membership id and the counts about to be removed; refusal to write is refusal to delete. **Demo requests are not in this cascade yet** (2026-11-28): a fan's or team's `demo_requests` rows are neither deleted nor counted; see "Not built / open" in [`demo-requests.spec.md`](demo-requests.spec.md).
 2. **Boards deleted** — every `B2BBoard` of the fan's `clerkUserId` whose `contestId` belongs to the tenant.
 3. **Redemptions anonymized, not deleted** — `userId` is rewritten to `deleted_<redemptionId>` (unique by construction, so the compound index holds). A redemption is the record that a prize was sent, with cost and sender-reputation consequences (`PRIZE-06`); RPT-05's own principle is that departed fans may still count in aggregates "where nothing identifies them". Deleting the rows would silently rewrite delivery statistics; anonymizing keeps the count and severs the identity.
 4. **The membership deleted** — profile fields and consent records go with the document. Consent records are the one deliberate exception to "consent history is never deleted" (`OPT-04`): an erasure request is the fan revoking the basis for keeping the record, and SEC-07 postdates and outranks the retention default.

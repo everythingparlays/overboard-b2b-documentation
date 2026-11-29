@@ -248,7 +248,7 @@ One nav structure, three sections. Same screens for both actor classes (`ADM-01`
 | | Platform health | `/platform-health` | `OBS-01`–`OBS-05` |
 | | Prize deliveries (all workspaces) | `/obs/prize-deliveries` | `PRIZE-06`/`PRIZE-07` — every workspace's sends, with a Tenant column and filter; [`admin-prizes.spec.md`](admin-prizes.spec.md) |
 | | Fan actions | `/fan-actions` | `RPT-02`, `org:fan_data:export` |
-| | Support inbox | `/inbox` (tab From workspaces), `/inbox/fans` (tab From fans, read-only), `/inbox/:reportId` | [`admin-support.spec.md`](admin-support.spec.md) — every workspace's reports to Overboard; rows open `/inbox/:reportId`. From fans: every workspace's fans' reports, each opened in its workspace ([`fan-support.spec.md`](fan-support.spec.md)). Badge: unresolved Tell Overboard reports only |
+| | Support inbox | `/inbox` (tab From workspaces), `/inbox/fans` (tab From fans, read-only), `/inbox/demo-requests` (tab Demo requests, staff can mark a demo booked or not booked on each, 2026-11-28), `/inbox/:reportId` | [`admin-support.spec.md`](admin-support.spec.md) — every workspace's reports to Overboard; rows open `/inbox/:reportId`. From fans: every workspace's fans' reports, each opened in its workspace ([`fan-support.spec.md`](fan-support.spec.md)). Demo requests: leads sent to Overboard from "Request a demo" in any team's fan app ([`demo-requests.spec.md`](demo-requests.spec.md)). Badge: unresolved Tell Overboard reports only |
 
 There is **no Emails item** (2026-09-27): the tenant's prize email settings (sender name, reply-to, subject) are Prizes' **Email** tab (revised 2026-09-28: their own tab, not inside Deliveries).
 

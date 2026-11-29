@@ -22,6 +22,7 @@ A fan with a problem today has nowhere to take it inside the app. A team learns 
 - **Merge.** Duplicate fan reports are not merged; each fan's report is its own conversation.
 - **Overboard triage of fan reports.** Overboard does not acknowledge, assign, resolve or annotate fan reports from its own screens. The team is the support desk for its fans. Overboard staff act on a fan report only by opening it in the team's workspace, where they act as the team.
 - **Per-report notification** to the team or to Overboard, of any kind.
+- **Demo requests.** A fan who works for another team, school, league or venue and wants the product for them is not reporting a problem. That is a separate channel that goes to Overboard and never to the team: [`demo-requests.spec.md`](demo-requests.spec.md). It is not a fan report, has no thread, and is never shown in Your reports or in the team's Support page.
 
 ## Why a new collection, not Tell Overboard
 
@@ -164,7 +165,7 @@ The screens follow the app's existing menu pages, How to play and Terms: the log
 
 ### The menu's Help group
 
-`components/layout/SideMenu.tsx`. A **Help** group sits between **Play** and **Legal**:
+`components/layout/SideMenu.tsx`. A **Help** group sits between **Play** and **Legal**. (A separate **For teams** group with **Request a demo** sits after Legal: [`demo-requests.spec.md`](demo-requests.spec.md).)
 
 | Item | Goes to | Notes |
 |---|---|---|
@@ -182,6 +183,7 @@ The screens follow the app's existing menu pages, How to play and Terms: the log
 3. **"What happened?"** — the message, placeholder "What you were doing, and what went wrong", with a "0 / 2,000" counter. Under 10 characters it says "A few more words, please — at least 10 characters."
 4. **"Sent with your report"** — every context key, before anything is sent: **Page** (in the app's own words — "Your board", "A contest", "Contests", "Trivia", "How to play", "Your reports", … — else the path; no row when there is no page), **App version**, **Device**.
 5. **Send** ("Sending…"), enabled with a category and at least 10 characters. With the message long enough and no category: "Pick what it's about to send."
+6. **Below the form** (hidden once a report is sent): "Work with a team and want this for your fans? **Request a demo**", a link to `/for-teams` carrying router state `{ from }` ([`demo-requests.spec.md`](demo-requests.spec.md)). It is a separate channel: what the fan writes there goes to Overboard, not to the team, and is not a fan report.
 
 **When a new report would be refused**, read fresh on arrival from the summary's `blockedCode` or from the refusal itself, the form is replaced by a card with that refusal's fan copy and a **Your reports** button. Any other failure shows its copy above Send and keeps what the fan typed.
 
@@ -199,7 +201,7 @@ The reply box, "Reply to {team}", with a counter and **Send**; on a resolved rep
 
 ### In the console's phone preview
 
-The preview frame (`/preview`) doesn't offer the report screens ([`fan-preview-mode.spec.md`](../../webapp/fan-preview-mode.spec.md), "Screens not offered"). The menu's Help rows render as in the app, but tapping them is inert (`ROUTES_NOT_OFFERED` takes `/report` and `/reports`, and `ROUTE_PREFIXES_NOT_OFFERED` takes `/reports/`). The preview data layer answers the menu's summary call with an empty summary (`unread: 0`, no `blockedCode`), so the preview never shows a dot. No preview screen id is added.
+The preview frame (`/preview`) doesn't offer the report screens (nor `/for-teams`, the link below the form) ([`fan-preview-mode.spec.md`](../../webapp/fan-preview-mode.spec.md), "Screens not offered"). The menu's Help rows render as in the app, but tapping them is inert (`ROUTES_NOT_OFFERED` takes `/report` and `/reports`, and `ROUTE_PREFIXES_NOT_OFFERED` takes `/reports/`). The preview data layer answers the menu's summary call with an empty summary (`unread: 0`, no `blockedCode`), so the preview never shows a dot. No preview screen id is added.
 
 ---
 
